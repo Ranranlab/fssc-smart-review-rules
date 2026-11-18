@@ -136,7 +136,7 @@ foreignKey="CSYWMXZD" foreignKey_where="保险费"
 
 ## 7. 可供核对的本地证据
 
-文件均在本项目 `outputs/gpt-rule-fix/` 下：
+以下文件可在[批量配置修正的归档证据](../../docs/archive/outputs/gpt-rule-fix/)中查阅：
 
 - `original-rule.json`：最初修改前的服务端加载结果。
 - `before-display-fix.json`：名称回显修正前的加载结果。
@@ -147,4 +147,4 @@ foreignKey="CSYWMXZD" foreignKey_where="保险费"
 - `fourth-option-selected.png`：第四条下拉选中证据。
 - `解决记录.md`：完整过程；其中“后续修正”一节为最终结论。
 
-浏览器入口仍可使用交接文档中的 CDP 9333；原 Playwright 安装路径已失效。本次使用本地 `outputs/gpt-rule-fix/tooling/node_modules/playwright-core`。该目录是工具依赖，不包含浏览器登录凭证。
+浏览器入口仍可使用交接文档中的 CDP 9333；原 Playwright 安装路径已失效。当时本机使用的 Playwright 依赖位于 `outputs/gpt-rule-fix/tooling/node_modules/playwright-core`。该目录是工具依赖，不包含浏览器登录凭证。

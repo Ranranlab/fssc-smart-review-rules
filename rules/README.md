@@ -16,3 +16,8 @@
 | 找不到配置入口、必填项或类型 | [完整操作路径](../docs/configuration-guide/01-配置一条规则的完整操作路径.md) · [类型字典与必填项](../docs/configuration-guide/02-规则类型字典与必填项.md) |
 | 不确定字段来源、比较符或条件怎么搭 | [字段对比](../docs/configuration-guide/字段更新对比-20261112.md) · [编辑器控件操作法](../docs/configuration-guide/04-编辑器控件操作法.md) |
 | 需要排查保存、回读或配置异常 | [保存和异常排查](../docs/configuration-guide/06-踩坑与反模式-20261104增补.md#21-两处保存的范围) · [案例索引](../docs/configuration-guide/README.md#案例索引) |
+
+## 配置排查与需求
+
+- 批量配置开始前条件：[问题记录](troubleshooting/问题说明-开始前条件批量配置-交给GPT.md)、[解决方法和交接](troubleshooting/交接-给DeepSeek-保险费开始前条件批量配置解决方法.md)。
+- 字段和功能需求：[保单附件及识别字段](requirements/上报单-新增保单附件类型及识别字段.md)、[规则条件值支持科目多选](requirements/需求-规则条件多选科目-致厂商.md)。

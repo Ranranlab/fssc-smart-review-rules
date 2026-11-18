@@ -3,8 +3,8 @@
 ## 仓库分区
 
 - [规则配置](rules/README.md)用于核对字段和条件、保存及回读。
-- [沙箱验证](tests/README.md)用于准备样单、测试、截图和判断闭环。
-- [配置与测试案例索引](docs/configuration-guide/README.md#案例索引)按规则串起配置、实测结果和证据。
+- [规则测试方法](tests/README.md)收录可复用的样单准备、审核触发和结果判定方法。
+- [配置与测试案例索引](docs/configuration-guide/README.md#案例索引)按规则编号关联配置、单次实测记录和截图证据。
 
 AI 执行规则配置或沙箱测试时，从 [`AGENTS.md`](AGENTS.md) 开始。
 

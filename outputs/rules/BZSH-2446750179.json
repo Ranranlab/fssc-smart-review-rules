@@ -1,0 +1,20 @@
+{
+ "request": {
+  "ruleCon": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rule-set alone=\"true\" control=\"\"><rule name=\"\" pass-mode=\"true\"><befor><and><atom op=\"NotNull\"><left var-category=\"FJYX_ZCHT1140\" var-library=\"附件影像\" var=\"F_BQYFJE8720\" var-label=\"本期应付金额\" datatype=\"String\" variable-id=\"1005\" var-definition=\"租车合同\" type=\"variable\"></left></atom></and></befor><if><and><atom op=\"LessThenEquals\"><left var-category=\"CSBXQTFY\" var-library=\"通用报销单\" var=\"F_QTJE\" var-label=\"费用金额\" datatype=\"String\" variable-id=\"100300020002\" var-definition=\"费用事项\" type=\"variable\"></left><value var-category=\"FJYX_ZCHT1140\" var-library=\"附件影像\" var=\"F_BQYFJE8720\" var-label=\"本期应付金额\" datatype=\"String\" variable-id=\"1005\" var-definition=\"租车合同\" type=\"Variable\" ></value></atom></and></if><then><console-print><value  content=\"费用金额 \" type=\"Input\" ><complex-arith type=\"Add\"><value var-category=\"CSBXQTFY\" var-library=\"通用报销单\" var=\"F_QTJE\" var-label=\"费用金额\" datatype=\"String\" variable-id=\"100300020002\" var-definition=\"费用事项\" type=\"Variable\" ><complex-arith type=\"Add\"><value  content=\" 元，本期应付金额 \" type=\"Input\" ><complex-arith type=\"Add\"><value var-category=\"FJYX_ZCHT1140\" var-library=\"附件影像\" var=\"F_BQYFJE8720\" var-label=\"本期应付金额\" datatype=\"String\" variable-id=\"1005\" var-definition=\"租车合同\" type=\"Variable\" ><complex-arith type=\"Add\"><value  content=\" 元，未超过租车合同本期应付金额，检查通过。\" type=\"Input\" ></value></complex-arith></value></complex-arith></value></complex-arith></value></complex-arith></value></console-print></then><else><console-print><value  content=\"费用金额 \" type=\"Input\" ><complex-arith type=\"Add\"><value var-category=\"CSBXQTFY\" var-library=\"通用报销单\" var=\"F_QTJE\" var-label=\"费用金额\" datatype=\"String\" variable-id=\"100300020002\" var-definition=\"费用事项\" type=\"Variable\" ><complex-arith type=\"Add\"><value  content=\" 元，本期应付金额 \" type=\"Input\" ><complex-arith type=\"Add\"><value var-category=\"FJYX_ZCHT1140\" var-library=\"附件影像\" var=\"F_BQYFJE8720\" var-label=\"本期应付金额\" datatype=\"String\" variable-id=\"1005\" var-definition=\"租车合同\" type=\"Variable\" ><complex-arith type=\"Add\"><value  content=\" 元，已超过租车合同本期应付金额，请核实。\" type=\"Input\" ></value></complex-arith></value></complex-arith></value></complex-arith></value></complex-arith></value></console-print></else></rule></rule-set>",
+  "libId": "1005,100300020002",
+  "ruleId": "46e43d59-8c43-445f-9b79-31ff632f25b4",
+  "ruleVar": "1",
+  "systemId": "CWZT",
+  "language": false,
+  "ruleName": "租车合同费用金额与单据对应金额上限校验",
+  "examine": "0",
+  "sysKey1": "",
+  "sysKey2": "",
+  "sysKey3": "",
+  "sysKey4": "",
+  "sysKey5": "",
+  "sysKey6": "showHttp",
+  "editType": "edit",
+  "envRoot": "{\"F_YWLX\":\"1005\"}"
+ }
+}

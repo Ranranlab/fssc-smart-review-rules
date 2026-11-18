@@ -1,0 +1,20 @@
+{
+ "request": {
+  "ruleCon": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rule-set alone=\"true\" control=\"\"><rule name=\"\" pass-mode=\"true\"><if><and><atom op=\"GreaterThenEquals\"><left var-category=\"CSBXTTXX\" var-library=\"通用报销单\" var=\"F_DATE\" var-label=\"提单日期\" datatype=\"String\" variable-id=\"100300020002\" var-definition=\"基本信息\" type=\"variable\"></left><value var-category=\"FJYX_ZCHT1140\" var-library=\"附件影像\" var=\"F_ZLQJQSR8721\" var-label=\"租赁期间起始日\" datatype=\"String\" variable-id=\"1005\" var-definition=\"租车合同\" type=\"Variable\" ></value></atom></and></if><then></then><else></else></rule></rule-set>",
+  "libId": "100300020002,1005",
+  "ruleId": "30b48396-abcf-4807-80f5-5daf08270f86",
+  "ruleVar": "1",
+  "systemId": "CWZT",
+  "language": false,
+  "ruleName": "报销日期与租车费用期间关系提示",
+  "examine": "0",
+  "sysKey1": "",
+  "sysKey2": "",
+  "sysKey3": "",
+  "sysKey4": "",
+  "sysKey5": "",
+  "sysKey6": "showHttp",
+  "editType": "edit",
+  "envRoot": "{\"F_YWLX\":\"1005\"}"
+ }
+}

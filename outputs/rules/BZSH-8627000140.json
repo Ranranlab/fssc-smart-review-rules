@@ -1,0 +1,20 @@
+{
+ "request": {
+  "ruleCon": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rule-set alone=\"true\" control=\"\"><rule name=\"\" pass-mode=\"true\"><if><and><atom><left var-category=\"\" var-library=\"通用报销单\" datatype=\"1\" variable-id=\"100300020002\" type=\"variable\"></left></atom></and></if><then></then><else></else></rule></rule-set>",
+  "libId": "100300020002",
+  "ruleId": "afaf3afd-3080-48a9-81c8-9c2881ca252b",
+  "ruleVar": "1",
+  "systemId": "CWZT",
+  "language": false,
+  "ruleName": "采购付款日期与定标及授权付款条件关系提示",
+  "examine": "0",
+  "sysKey1": "",
+  "sysKey2": "",
+  "sysKey3": "",
+  "sysKey4": "",
+  "sysKey5": "",
+  "sysKey6": "showHttp",
+  "editType": "edit",
+  "envRoot": "{\"F_YWLX\":\"1005\"}"
+ }
+}

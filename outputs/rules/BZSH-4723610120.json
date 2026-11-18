@@ -1,0 +1,20 @@
+{
+ "request": {
+  "ruleCon": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rule-set alone=\"true\" control=\"\"><rule name=\"\" pass-mode=\"true\"><if><and><atom op=\"LessThenEquals\"><left var-category=\"CSBXQTFY\" var-library=\"通用报销单\" var=\"F_QTJE\" var-label=\"费用金额\" datatype=\"Double\" variable-id=\"100300020002\" var-definition=\"费用事项\" type=\"variable\"></left><value var-category=\"FJYX_ZBJL2646\" var-library=\"附件影像\" var=\"F_ZBJE5568\" var-label=\"中标金额\" datatype=\"String\" variable-id=\"1005\" var-definition=\"招标记录\" type=\"Variable\" ></value></atom></and></if><then></then><else></else></rule></rule-set>",
+  "libId": "100300020002,1005",
+  "ruleId": "68263449-5b13-4440-a5fc-0bdbb078972c",
+  "ruleVar": "1",
+  "systemId": "CWZT",
+  "language": false,
+  "ruleName": "本次及累计采购金额与有效中标额度校验",
+  "examine": "0",
+  "sysKey1": "",
+  "sysKey2": "",
+  "sysKey3": "",
+  "sysKey4": "",
+  "sysKey5": "",
+  "sysKey6": "showHttp",
+  "editType": "edit",
+  "envRoot": "{\"F_YWLX\":\"1005\"}"
+ }
+}

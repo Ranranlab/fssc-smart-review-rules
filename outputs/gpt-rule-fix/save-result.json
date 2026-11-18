@@ -1,0 +1,4 @@
+{
+  "status": 200,
+  "body": "{\"success\":true,\"msg\":\"保存成功！\",\"ruleName\":null,\"parseContent\":\"\",\"parseResult\":\"\",\"resultObj\":null,\"infoResult\":null,\"resultType\":null,\"discontent\":null,\"elseThen\":\"2\",\"ruleDetail\":null,\"currentRule\":null,\"controlMode\":null,\"alone\":\"order\",\"businessData\":{},\"hasInformation\":false,\"debug\":true,\"control\":\"\"}"
+}

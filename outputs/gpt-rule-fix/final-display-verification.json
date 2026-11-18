@@ -1,0 +1,224 @@
+{
+  "checks": {
+    "rule": "BZSH-6280750173",
+    "count": 34,
+    "junction": "or",
+    "codesMatch": true,
+    "allContain": true,
+    "allSelectedValuesMatchOptions": true,
+    "allNamesDisplayed": true,
+    "dictionaryFilters": [
+      "保险费"
+    ],
+    "mainConditionUnchanged": true,
+    "thenUnchanged": true,
+    "elseUnchanged": true,
+    "nativeSaveRetainedFilters": true
+  },
+  "controls": [
+    {
+      "value": "003000600200",
+      "title": "现场管理费\\保险费 (003000600200)",
+      "label": "现场管理费\\保险费 (003000600200)",
+      "matchedOption": true
+    },
+    {
+      "value": "00310050",
+      "title": "资产购置\\保险费 (00310050)",
+      "label": "资产购置\\保险费 (00310050)",
+      "matchedOption": true
+    },
+    {
+      "value": "00600040",
+      "title": "保险费 (00600040)",
+      "label": "保险费 (00600040)",
+      "matchedOption": true
+    },
+    {
+      "value": "00700080",
+      "title": "管理费用\\保险费 (00700080)",
+      "label": "管理费用\\保险费 (00700080)",
+      "matchedOption": true
+    },
+    {
+      "value": "010000200220",
+      "title": "开发成本\\开发前期费\\保险费 (010000200220)",
+      "label": "开发成本\\开发前期费\\保险费 (010000200220)",
+      "matchedOption": true
+    },
+    {
+      "value": "010000400050",
+      "title": "工程保险费 (010000400050)",
+      "label": "工程保险费 (010000400050)",
+      "matchedOption": true
+    },
+    {
+      "value": "010000500450",
+      "title": "保险费 (010000500450)",
+      "label": "保险费 (010000500450)",
+      "matchedOption": true
+    },
+    {
+      "value": "01200060",
+      "title": "保险费 (01200060)",
+      "label": "保险费 (01200060)",
+      "matchedOption": true
+    },
+    {
+      "value": "01300150",
+      "title": "项目管理费\\保险费 (01300150)",
+      "label": "项目管理费\\保险费 (01300150)",
+      "matchedOption": true
+    },
+    {
+      "value": "01400090",
+      "title": "保险费 (01400090)",
+      "label": "保险费 (01400090)",
+      "matchedOption": true
+    },
+    {
+      "value": "01500100",
+      "title": "保险费 (01500100)",
+      "label": "保险费 (01500100)",
+      "matchedOption": true
+    },
+    {
+      "value": "01600080",
+      "title": "保险费 (01600080)",
+      "label": "保险费 (01600080)",
+      "matchedOption": true
+    },
+    {
+      "value": "017000800290",
+      "title": "保险费-财产保险费 (017000800290)",
+      "label": "保险费-财产保险费 (017000800290)",
+      "matchedOption": true
+    },
+    {
+      "value": "017500100060",
+      "title": "出国人员费-人身保险费 (017500100060)",
+      "label": "出国人员费-人身保险费 (017500100060)",
+      "matchedOption": true
+    },
+    {
+      "value": "017500200020",
+      "title": "人身保险费 (017500200020)",
+      "label": "人身保险费 (017500200020)",
+      "matchedOption": true
+    },
+    {
+      "value": "018000100070",
+      "title": "出国人员费-人身保险费 (018000100070)",
+      "label": "出国人员费-人身保险费 (018000100070)",
+      "matchedOption": true
+    },
+    {
+      "value": "018000200020",
+      "title": "人身保险费 (018000200020)",
+      "label": "人身保险费 (018000200020)",
+      "matchedOption": true
+    },
+    {
+      "value": "021000500090",
+      "title": "其他直接费用\\保险费 (021000500090)",
+      "label": "其他直接费用\\保险费 (021000500090)",
+      "matchedOption": true
+    },
+    {
+      "value": "021000600280",
+      "title": "间接费用\\保险费 (021000600280)",
+      "label": "间接费用\\保险费 (021000600280)",
+      "matchedOption": true
+    },
+    {
+      "value": "022000300110",
+      "title": "保险费 (022000300110)",
+      "label": "保险费 (022000300110)",
+      "matchedOption": true
+    },
+    {
+      "value": "022000400290",
+      "title": "间接费用-保险费 (022000400290)",
+      "label": "间接费用-保险费 (022000400290)",
+      "matchedOption": true
+    },
+    {
+      "value": "023000600340",
+      "title": "保险费 (023000600340)",
+      "label": "保险费 (023000600340)",
+      "matchedOption": true
+    },
+    {
+      "value": "024000200290",
+      "title": "保险费 (024000200290)",
+      "label": "保险费 (024000200290)",
+      "matchedOption": true
+    },
+    {
+      "value": "02600080",
+      "title": "保险费 (02600080)",
+      "label": "保险费 (02600080)",
+      "matchedOption": true
+    },
+    {
+      "value": "027000700900",
+      "title": "行政办公费\\保险费 (027000700900)",
+      "label": "行政办公费\\保险费 (027000700900)",
+      "matchedOption": true
+    },
+    {
+      "value": "02701060",
+      "title": "物业成本\\商业业务物业管理成本\\商业管理服务成本\\保险费 (02701060)",
+      "label": "物业成本\\商业业务物业管理成本\\商业管理服务成本\\保险费 (02701060)",
+      "matchedOption": true
+    },
+    {
+      "value": "029000300060",
+      "title": "工程保险费 (029000300060)",
+      "label": "工程保险费 (029000300060)",
+      "matchedOption": true
+    },
+    {
+      "value": "029000600250",
+      "title": "保险费 (029000600250)",
+      "label": "保险费 (029000600250)",
+      "matchedOption": true
+    },
+    {
+      "value": "030400300040",
+      "title": "工程保险费 (030400300040)",
+      "label": "工程保险费 (030400300040)",
+      "matchedOption": true
+    },
+    {
+      "value": "030400700110",
+      "title": "保险费 (030400700110)",
+      "label": "保险费 (030400700110)",
+      "matchedOption": true
+    },
+    {
+      "value": "030500300070",
+      "title": "工程保险费 (030500300070)",
+      "label": "工程保险费 (030500300070)",
+      "matchedOption": true
+    },
+    {
+      "value": "030500400110",
+      "title": "保险费 (030500400110)",
+      "label": "保险费 (030500400110)",
+      "matchedOption": true
+    },
+    {
+      "value": "035000800040",
+      "title": "汽车保险费 (035000800040)",
+      "label": "汽车保险费 (035000800040)",
+      "matchedOption": true
+    },
+    {
+      "value": "03500230",
+      "title": "保险费 (03500230)",
+      "label": "保险费 (03500230)",
+      "matchedOption": true
+    }
+  ]
+}

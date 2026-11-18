@@ -1,0 +1,16 @@
+{
+  "rule": "BZSH-6280750173",
+  "count": 34,
+  "junction": "or",
+  "codesMatch": true,
+  "allContain": true,
+  "allCorrectField": true,
+  "mainConditionUnchanged": true,
+  "thenUnchanged": true,
+  "elseUnchanged": true,
+  "passModeUnchanged": true,
+  "uiConditions": 34,
+  "listRows": 16,
+  "targetRows": 1,
+  "blankRows": 0
+}

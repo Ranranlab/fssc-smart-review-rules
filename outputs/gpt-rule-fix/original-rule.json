@@ -1,0 +1,20 @@
+{
+  "success": true,
+  "msg": "加载规则内容成功！",
+  "ruleName": null,
+  "parseContent": "[{\"ruleId\":null,\"ruleName\":null,\"name\":\"\",\"salience\":null,\"effectiveDate\":null,\"expiresDate\":null,\"passMode\":\"true\",\"enabled\":null,\"debug\":null,\"hasBefore\":null,\"activationGroup\":null,\"agendaGroup\":null,\"autoFocus\":null,\"ruleflowGroup\":null,\"befor\":{\"criterion\":null,\"variable\":\"\"},\"lhs\":{\"criterion\":{\"criterions\":[{\"op\":\"Equals\",\"left\":{\"id\":\"[变量]CSBXQTFY.F_QTJE\",\"leftPart\":{\"variableName\":\"F_QTJE\",\"variableLabel\":\"F_QTJE\",\"variableCategory\":\"CSBXQTFY\",\"multiCondition\":null,\"arithmetic\":null,\"variableLibrary\":\"通用报销单\",\"datatype\":\"String\",\"variableId\":\"100300020002\",\"keyName\":null,\"keyLabel\":null,\"libraryName\":\"通用报销单\",\"variableDefinition\":\"费用事项\",\"parameterId\":null,\"isForeignKey\":\"0\",\"foreignKey\":\"\",\"foreignKey_where\":\"\",\"url\":\"\"},\"type\":\"variable\",\"arithmetic\":null},\"value\":{\"arithmetic\":null,\"variableName\":\"F_BFJE0737\",\"variableLabel\":\"F_BFJE0737\",\"variableCategory\":\"FJYX_BD8961\",\"datatype\":\"String\",\"variableId\":\"1005\",\"libraryName\":\"附件影像\",\"variableDefinition\":\"保单\",\"categoryUuid\":null,\"valueType\":\"Variable\",\"valueId\":\"[变量]FJYX_BD8961.F_BFJE0737\",\"id\":\"[变量]FJYX_BD8961.F_BFJE0737\"},\"fixedDisplay\":false}],\"junctionType\":\"and\"},\"variable\":\".CSBXQTFY.F_QTJE,\"},\"rhs\":{\"actions\":[]},\"other\":{\"actions\":[{\"priority\":0,\"value\":{\"arithmetic\":null,\"content\":\"费用金额与保单保费金额不一致，请核实 \",\"keyLabel\":null,\"variableLabel\":null,\"valueType\":\"Input\",\"valueId\":\"[字符]费用金额与保单保费金额不一致，请核实 \",\"id\":\"[字符]费用金额与保单保费金额不一致，请核实 \"},\"actionType\":\"ConsolePrint\"}]},\"loop\":null,\"loopRule\":false,\"remark\":null,\"file\":null,\"mutexGroup\":null,\"pendedGroup\":null,\"withElse\":false,\"elseRule\":null,\"resultType\":\"then\",\"controlMode\":null,\"ruleLabel\":null,\"ruleLabelName\":null,\"highlightLabel\":null,\"highlightLabelName\":null}]",
+  "parseResult": "",
+  "resultObj": null,
+  "infoResult": null,
+  "resultType": null,
+  "discontent": null,
+  "elseThen": "2",
+  "ruleDetail": null,
+  "currentRule": null,
+  "controlMode": null,
+  "alone": "order",
+  "businessData": {},
+  "hasInformation": false,
+  "debug": true,
+  "control": ""
+}

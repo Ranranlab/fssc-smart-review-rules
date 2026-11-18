@@ -1,0 +1,20 @@
+{
+ "request": {
+  "ruleCon": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rule-set alone=\"true\" control=\"\"><rule name=\"\" pass-mode=\"true\"><if><and><atom op=\"LessThenEquals\"><left var-category=\"CSBXQTFY\" var-library=\"通用报销单\" var=\"F_QTJE\" var-label=\"费用金额\" datatype=\"Double\" variable-id=\"100300020002\" var-definition=\"费用事项\" type=\"variable\"></left><value var-category=\"FJYX_FZZLHT6562\" var-library=\"附件影像\" var=\"F_BQYFJE3859\" var-label=\"本期应付金额\" datatype=\"String\" variable-id=\"1005\" var-definition=\"房租租赁合同\" type=\"Variable\" ></value></atom></and></if><then></then><else></else></rule></rule-set>",
+  "libId": "100300020002,1005",
+  "ruleId": "077afd5f-0ee4-4f7f-a74c-a8b9deec0175",
+  "ruleVar": "1",
+  "systemId": "CWZT",
+  "language": false,
+  "ruleName": "租赁合同（房屋/物业）费用金额与单据对应金额上限校验",
+  "examine": "0",
+  "sysKey1": "",
+  "sysKey2": "",
+  "sysKey3": "",
+  "sysKey4": "",
+  "sysKey5": "",
+  "sysKey6": "showHttp",
+  "editType": "edit",
+  "envRoot": "{\"F_YWLX\":\"1005\"}"
+ }
+}

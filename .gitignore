@@ -1,0 +1,13 @@
+# 浏览器自动化工作区（Chrome profile，约 477 MB，不纳入版本控制）
+.agent-browser-ws/
+
+# 依赖目录
+node_modules/
+package-lock.json
+
+# 系统与临时文件
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+*.tmp

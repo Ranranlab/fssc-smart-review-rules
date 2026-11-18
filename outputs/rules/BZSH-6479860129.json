@@ -1,0 +1,20 @@
+{
+ "request": {
+  "ruleCon": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rule-set alone=\"true\" control=\"\"><rule name=\"\" pass-mode=\"true\"><if><and><atom op=\"Contain\"><left var-category=\"CSBXQTFY\" var-library=\"通用报销单\" var=\"F_BXFYXM\" var-label=\"报销费用事项\" datatype=\"String\" variable-id=\"100300020002\" var-definition=\"费用事项\" foreignKey=\"CSYWMXZD\" foreignKey_where=\"\" isForeignKey=\"1\" url=\"\" type=\"variable\"></left><value var-category=\"FJYX_BD8961\" var-library=\"附件影像\" var=\"F_XZ0738\" var-label=\"险种\" datatype=\"String\" variable-id=\"1005\" var-definition=\"保单\" type=\"Variable\" ></value></atom></and></if><then></then><else></else></rule></rule-set>",
+  "libId": "100300020002,1005",
+  "ruleId": "a9e141ae-3952-4b4b-a1c5-4787a08bc54f",
+  "ruleVar": "1",
+  "systemId": "CWZT",
+  "language": false,
+  "ruleName": "保单险种与单据业务内容匹配提示",
+  "examine": "0",
+  "sysKey1": "",
+  "sysKey2": "",
+  "sysKey3": "",
+  "sysKey4": "",
+  "sysKey5": "",
+  "sysKey6": "showHttp",
+  "editType": "edit",
+  "envRoot": "{\"F_YWLX\":\"1005\"}"
+ }
+}

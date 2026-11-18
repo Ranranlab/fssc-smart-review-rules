@@ -1,0 +1,20 @@
+{
+ "request": {
+  "ruleCon": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rule-set alone=\"true\" control=\"\"><rule name=\"\" pass-mode=\"true\"><if><and><atom op=\"GreaterThenEquals\"><left var-category=\"CSBXTTXX\" var-library=\"通用报销单\" var=\"F_DATE\" var-label=\"提单日期\" datatype=\"String\" variable-id=\"100300020002\" var-definition=\"基本信息\" type=\"variable\"></left><value var-category=\"FJYX_BD8961\" var-library=\"附件影像\" var=\"F_BXQJQSR0739\" var-label=\"保险期间起始日\" datatype=\"String\" variable-id=\"1005\" var-definition=\"保单\" type=\"Variable\" ></value></atom></and></if><then></then><else></else></rule></rule-set>",
+  "libId": "100300020002,1005",
+  "ruleId": "db7532e4-4544-40e8-87ea-5b13447e40bb",
+  "ruleVar": "1",
+  "systemId": "CWZT",
+  "language": false,
+  "ruleName": "报销日期与保险费用期间关系提示",
+  "examine": "0",
+  "sysKey1": "",
+  "sysKey2": "",
+  "sysKey3": "",
+  "sysKey4": "",
+  "sysKey5": "",
+  "sysKey6": "showHttp",
+  "editType": "edit",
+  "envRoot": "{\"F_YWLX\":\"1005\"}"
+ }
+}

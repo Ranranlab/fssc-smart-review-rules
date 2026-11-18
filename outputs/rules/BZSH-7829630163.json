@@ -1,0 +1,20 @@
+{
+ "request": {
+  "ruleCon": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rule-set alone=\"true\" control=\"\"><rule name=\"\" pass-mode=\"true\"><if><and><atom><left var-category=\"\" var-library=\"通用报销单\" datatype=\"1\" variable-id=\"100300020002\" type=\"variable\"></left></atom></and></if><then></then><else></else></rule></rule-set>",
+  "libId": "100300020002",
+  "ruleId": "220c967d-9ef2-477c-8bd1-99277f4c493c",
+  "ruleVar": "1",
+  "systemId": "CWZT",
+  "language": false,
+  "ruleName": "报销日期与租车费用期间关系提示",
+  "examine": "0",
+  "sysKey1": "",
+  "sysKey2": "",
+  "sysKey3": "",
+  "sysKey4": "",
+  "sysKey5": "",
+  "sysKey6": "showHttp",
+  "editType": "edit",
+  "envRoot": "{\"F_YWLX\":\"1005\"}"
+ }
+}

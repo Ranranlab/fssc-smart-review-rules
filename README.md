@@ -4,6 +4,7 @@
 
 | 你要做什么 | 从哪里开始 |
 |---|---|
+| 让 agent 根据自然语言配置规则 | 先读 [AGENTS.md](AGENTS.md) 和[自然语言配置流程](rules/natural-language-configuration.md)，明确口径、核实能力、配置保存、回读和测试。 |
 | 配置或调整审核规则 | [规则配置指南](rules/README.md)，查配置路径、字段、条件、保存和回读。 |
 | 设计或执行沙箱测试 | [规则测试方法](tests/README.md)，查样单准备、边界用例、审核触发和结果判定。 |
 | 查某条规则的配置和实测 | [案例索引](docs/configuration-guide/README.md#案例索引)，按规则编号查已有配置、实测结果、截图和待验证项。 |
@@ -11,6 +12,8 @@
 所有协作者都可以更新配置指南和测试方法。一次实测有了新结果，就按规则编号补到对应案例。提交和合并流程见 [`AGENTS.md`](AGENTS.md#提交与合并)。
 
 ## 历史资料
+
+历史能力说明需结合当前版本核实：2026-11-20已验证集合求和可赋给参数并在主条件引用，见[集合与参数](rules/collections-and-parameters.md)及[保险费案例](docs/configuration-guide/11-保险费集合汇总配置与沙箱-20261120.md)。下方UAT原记录中“聚合无处放”等说法保留作历史，不作为当前限制。
 
 - [2026-11-04 UAT 经验包](docs/archive/司库规则配置经验包-20261104/README.md)，含旧版参数、勘误、脚本和截图。
 - [规则报文与排查产物](docs/archive/outputs/)。
@@ -109,3 +112,4 @@ node cdp.cjs list            # 确认连上 CDP(9333)
 - 字符串型日期比较在跨格式（`yyyy-MM-dd` vs `yyyy-MM-dd HH:mm:ss`）下的行为
 
 </details>
+

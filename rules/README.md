@@ -16,6 +16,7 @@
 |---|---|
 | 自然语言需求如何转为可验证配置 | [规则规格与执行流程](natural-language-configuration.md) |
 | 参数、方法、集合、取数接口是什么意思；如何求和后比较 | [集合计算与值来源](collections-and-parameters.md) · [保险费实录](../docs/configuration-guide/11-保险费集合汇总配置与沙箱-20261120.md) |
+| 金额类校验如何区分“费用=附件”与“实报≤附件”；循环内为何不再重复科目筛选 | [金额类校验配置法](amount-validation.md) · [2026-11-26 六条金额规则案例](../docs/configuration-guide/12-金额类循环聚合与筛选简化-20261126.md) |
 | 要把一个审核点拆成规则 | [场景规则设计方法](../docs/configuration-guide/场景规则设计方法-从审核点到规则-20261112.md) · [可行性判定三例](../docs/configuration-guide/05-可行性判定三例.md) |
 | 找不到配置入口、必填项或类型 | [完整操作路径](../docs/configuration-guide/01-配置一条规则的完整操作路径.md) · [类型字典与必填项](../docs/configuration-guide/02-规则类型字典与必填项.md) |
 | 不确定字段来源、比较符或条件怎么搭 | [字段对比](../docs/configuration-guide/字段更新对比-20261112.md) · [编辑器控件操作法](../docs/configuration-guide/04-编辑器控件操作法.md) |
@@ -25,4 +26,3 @@
 
 - 批量配置开始前条件：[问题记录](troubleshooting/问题说明-开始前条件批量配置-交给GPT.md)、[解决方法和交接](troubleshooting/交接-给DeepSeek-保险费开始前条件批量配置解决方法.md)。
 - 字段和功能需求：[保单附件及识别字段](requirements/上报单-新增保单附件类型及识别字段.md)、[规则条件值支持科目多选](requirements/需求-规则条件多选科目-致厂商.md)。
-

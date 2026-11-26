@@ -1,0 +1,292 @@
+{
+  "meta": {
+    "title": "2026-11-26 金额类循环聚合与筛选简化证据摘要",
+    "summaryType": "摘要，不是完整原报文",
+    "date": "2026-11-26",
+    "businessSystem": "报账系统",
+    "docType": "0002-通用报销单",
+    "scope": [
+      "Z142/BZSH-6280750173",
+      "Z143/BZSH-0946680152",
+      "Z146/BZSH-2446750179",
+      "Z147/BZSH-4314130144",
+      "Z151/BZSH-5808730186",
+      "Z152/BZSH-6779410170"
+    ],
+    "localSourceArtifacts": [
+      "outputs/z157-alignment-20261126/Z157逻辑与配置结果.txt",
+      "outputs/z142-z143-filter-simplify-20261126/修改结果.txt",
+      "outputs/z142-z143-filter-simplify-20261126/修改清单.json",
+      "outputs/z142-z143-filter-simplify-20261126/before-after-check.json",
+      "outputs/other-amount-rules-filter-simplify-20261126/修改结果.txt",
+      "outputs/other-amount-rules-filter-simplify-20261126/修改清单.json",
+      "outputs/other-amount-rules-filter-simplify-20261126/before-after-check.json",
+      "outputs/other-amount-rules-filter-simplify-20261126/payload-check.json",
+      "用户本聊天确认（最终口径、编号、删除数、反馈边界）"
+    ],
+    "localSourceArtifactsNote": "以上是本地原始记录文件名，未随 PR 发布；仅供复核追溯，仓库读者不能通过这些相对路径打开原始证据。",
+    "storage": "本文件是仓库内脱敏摘要；原始保存反馈、完整 request/parseContent、截图和用户反馈原文留在本地，未随 PR 上传。",
+    "evidencePolicy": "用户或 agent 的逐用例可核对记录均可更新测试矩阵；本轮只有笼统用户反馈，不能证明整套必要分支。",
+    "sanitization": "仅摘录规则编号、结构计数、比较符、保存状态和去标识化金额示例；未包含登录凭证、会话信息、本机绝对路径、个人信息、完整 request/parseContent 或原截图。"
+  },
+  "calibers": {
+    "A": {
+      "label": "费用金额 = 对应附件金额",
+      "amountField": "费用金额（F_QTJE）",
+      "param": "参数.通用合计.合计1",
+      "comparator": "等于（Equals）"
+    },
+    "B": {
+      "label": "核减后的实际报销金额 ≤ 对应附件金额",
+      "amountField": "实际报销金额（F_JE）",
+      "param": "参数.通用合计.合计2",
+      "comparator": "小于或等于（LessThenEquals）"
+    }
+  },
+  "rules": [
+    {
+      "z": "Z142",
+      "bzsh": "BZSH-6280750173",
+      "caliber": "A",
+      "amountField": "费用金额（F_QTJE）",
+      "attachmentField": "附件影像.保单.保费金额",
+      "param": "参数.通用合计.合计1",
+      "comparator": "等于（Equals）",
+      "before": {
+        "unitIfSubjectConditions": 34,
+        "loopStartSubjectConditions": 34,
+        "collectionWhereSubjectConditions": 34
+      },
+      "after": {
+        "unitIfSubjectConditions": 0,
+        "loopStartSubjectConditions": 34,
+        "collectionWhereSubjectConditions": 34
+      },
+      "deleted": {
+        "location": "循环内部普通子规则 if 的科目 OR 条件组",
+        "conditionCount": 34,
+        "emptyOrJoinRemoved": true
+      },
+      "notNull": "摘要未单列；未新增",
+      "saveFeedback": {
+        "httpStatus": 200,
+        "success": true,
+        "msg": "保存成功！",
+        "localArtifactName": "save-feedback/Z142-save-feedback.json"
+      },
+      "status": "已保存；用户手工反馈；未由 agent 跑沙箱"
+    },
+    {
+      "z": "Z143",
+      "bzsh": "BZSH-0946680152",
+      "caliber": "B",
+      "amountField": "实际报销金额（F_JE）",
+      "attachmentField": "附件影像.保单.保费金额",
+      "param": "参数.通用合计.合计2",
+      "comparator": "小于或等于（LessThenEquals）",
+      "before": {
+        "unitIfSubjectConditions": 34,
+        "loopStartSubjectConditions": 34,
+        "collectionWhereSubjectConditions": 34
+      },
+      "after": {
+        "unitIfSubjectConditions": 0,
+        "loopStartSubjectConditions": 34,
+        "collectionWhereSubjectConditions": 34
+      },
+      "deleted": {
+        "location": "循环内部普通子规则 if 的科目 OR 条件组",
+        "conditionCount": 34,
+        "emptyOrJoinRemoved": true
+      },
+      "notNull": "合计2非空保留",
+      "saveFeedback": {
+        "httpStatus": 200,
+        "success": true,
+        "msg": "保存成功！",
+        "localArtifactName": "save-feedback/Z143-save-feedback.json"
+      },
+      "status": "已保存；用户手工反馈；未由 agent 跑沙箱"
+    },
+    {
+      "z": "Z146",
+      "bzsh": "BZSH-2446750179",
+      "caliber": "A",
+      "amountField": "费用金额（F_QTJE）",
+      "attachmentField": "附件影像.租车合同.本期应付金额",
+      "param": "参数.通用合计.合计1",
+      "comparator": "等于（Equals）",
+      "before": {
+        "unitIfSubjectConditions": 26,
+        "loopStartSubjectConditions": 26,
+        "collectionWhereSubjectConditions": 26
+      },
+      "after": {
+        "unitIfSubjectConditions": 0,
+        "loopStartSubjectConditions": 26,
+        "collectionWhereSubjectConditions": 26
+      },
+      "deleted": {
+        "location": "循环内部普通子规则 if 的科目 OR 条件组",
+        "conditionCount": 26,
+        "emptyOrJoinRemoved": true
+      },
+      "notNull": "合计1非空 1→1",
+      "saveFeedback": {
+        "httpStatus": 200,
+        "success": true,
+        "msg": "保存成功！",
+        "localArtifactName": "save-feedback/Z146-save-feedback.json"
+      },
+      "status": "已保存；仅保存成功；未回读、未跑沙箱"
+    },
+    {
+      "z": "Z147",
+      "bzsh": "BZSH-4314130144",
+      "caliber": "B",
+      "amountField": "实际报销金额（F_JE）",
+      "attachmentField": "附件影像.租车合同.本期应付金额",
+      "param": "参数.通用合计.合计2",
+      "comparator": "小于或等于（LessThenEquals）",
+      "before": {
+        "unitIfSubjectConditions": 26,
+        "loopStartSubjectConditions": 26,
+        "collectionWhereSubjectConditions": 26
+      },
+      "after": {
+        "unitIfSubjectConditions": 0,
+        "loopStartSubjectConditions": 26,
+        "collectionWhereSubjectConditions": 26
+      },
+      "deleted": {
+        "location": "循环内部普通子规则 if 的科目 OR 条件组",
+        "conditionCount": 26,
+        "emptyOrJoinRemoved": true
+      },
+      "notNull": "原无，未新增",
+      "saveFeedback": {
+        "httpStatus": 200,
+        "success": true,
+        "msg": "保存成功！",
+        "localArtifactName": "save-feedback/Z147-save-feedback.json"
+      },
+      "status": "已保存；仅保存成功；未回读、未跑沙箱"
+    },
+    {
+      "z": "Z151",
+      "bzsh": "BZSH-5808730186",
+      "caliber": "A",
+      "amountField": "费用金额（F_QTJE）",
+      "attachmentField": "附件影像.房租租赁合同.本期应付金额",
+      "param": "参数.通用合计.合计1",
+      "comparator": "等于（Equals）",
+      "before": {
+        "unitIfSubjectConditions": 24,
+        "loopStartSubjectConditions": 24,
+        "collectionWhereSubjectConditions": 24
+      },
+      "after": {
+        "unitIfSubjectConditions": 0,
+        "loopStartSubjectConditions": 24,
+        "collectionWhereSubjectConditions": 24
+      },
+      "deleted": {
+        "location": "循环内部普通子规则 if 的科目 OR 条件组",
+        "conditionCount": 24,
+        "emptyOrJoinRemoved": true
+      },
+      "notNull": "原无，未新增",
+      "saveFeedback": {
+        "httpStatus": 200,
+        "success": true,
+        "msg": "保存成功！",
+        "localArtifactName": "save-feedback/Z151-save-feedback.json"
+      },
+      "status": "已保存；仅保存成功；未回读、未跑沙箱"
+    },
+    {
+      "z": "Z152",
+      "bzsh": "BZSH-6779410170",
+      "caliber": "B",
+      "amountField": "实际报销金额（F_JE）",
+      "attachmentField": "附件影像.房租租赁合同.本期应付金额",
+      "param": "参数.通用合计.合计2",
+      "comparator": "小于或等于（LessThenEquals）",
+      "before": {
+        "unitIfSubjectConditions": 24,
+        "loopStartSubjectConditions": 24,
+        "collectionWhereSubjectConditions": 24
+      },
+      "after": {
+        "unitIfSubjectConditions": 0,
+        "loopStartSubjectConditions": 24,
+        "collectionWhereSubjectConditions": 24
+      },
+      "deleted": {
+        "location": "循环内部普通子规则 if 的科目 OR 条件组",
+        "conditionCount": 24,
+        "emptyOrJoinRemoved": true
+      },
+      "notNull": "原无，未新增",
+      "saveFeedback": {
+        "httpStatus": 200,
+        "success": true,
+        "msg": "保存成功！",
+        "localArtifactName": "save-feedback/Z152-save-feedback.json"
+      },
+      "status": "已保存；仅保存成功；未回读、未跑沙箱"
+    }
+  ],
+  "totals": {
+    "deletedConditionTotal": 168,
+    "lastFourDeletedConditionTotal": 100,
+    "saveSuccess": 6,
+    "agentSandboxResults": 0,
+    "closedLoop": 0
+  },
+  "userFeedback": [
+    {
+      "stage": "删除前",
+      "statement": "用户报告混合科目样例合计正确排除其他费用。",
+      "type": "用户手工测试反馈",
+      "evidence": "用户口述，未附逐项结果截图"
+    },
+    {
+      "stage": "删除 Z142/Z143 后",
+      "statement": "我测了，没有问题",
+      "type": "用户手工测试反馈",
+      "evidence": "用户原话；未提供完整沙箱用例矩阵或结果截图；agent 未复核"
+    },
+    {
+      "stage": "授权后四条",
+      "statement": "用户在 Z142/Z143 反馈后授权处理 Z146/Z147/Z151/Z152。",
+      "type": "授权记录",
+      "evidence": "本聊天授权；不等于执行结果"
+    }
+  ],
+  "inputExample": {
+    "type": "用户测试单输入明细截图的算术预期，不是沙箱结果",
+    "deidentified": true,
+    "insuranceExpenseRows": [1000, 1000],
+    "expenseAmountTotalExpected": 2000,
+    "actualReimbursementRows": [2000, 1000],
+    "actualReimbursementTotalExpected": 3000,
+    "firstRowNote": "含车船税1000，核减0",
+    "nonInsuranceExpense": 2983.81,
+    "wholeDocumentExpenseTotal": 4983.81,
+    "wholeDocumentActualReimbursementTotal": 5983.81,
+    "limitations": "2000/3000 是截图算术预期，用户未提供逐项结果截图，不写成 agent 实测值；3000 只是实报字段现值，不能推导已正确拆税、应与保费直接比较、多保单配对或跨单累计已实现。未公布单号、姓名、公司、车牌及原截图。"
+  },
+  "sandboxResults": {
+    "agentRun": false,
+    "available": false,
+    "note": "本轮没有 agent 取得的完整沙箱用例矩阵、逐项结果或结果截图；用户手工反馈与输入示例不归入本字段。"
+  },
+  "boundaries": [
+    "参数初值、空集合、逐行缺值、同参数多子规则覆盖未验证。",
+    "多附件、多保单、多合同需要可靠配对键和分组；本轮未配置或验证多附件逐项配对，不能用总额互相抵消。",
+    "参数只承接本单本次计算，不是历史累计台账；Z149 未在本轮调整或验证，累计控制不能由本单求和推定。",
+    "含车船税的实报 3000 不能推导已经正确拆税或应直接与保费比较。",
+    "“多余筛选必然误报”“循环开始必定过滤当前行”等说法未做引擎对照，不作为通用事实。"
+  ]
+}

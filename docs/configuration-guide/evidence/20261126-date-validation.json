@@ -1,0 +1,186 @@
+{
+ "schema": "date-validation-evidence-v1",
+ "date": "2026-11-26",
+ "environment": {
+  "system": "fip.cscec.com",
+  "docType": "0002-通用报销单"
+ },
+ "reference": {
+  "z": "Z158",
+  "bzsh": "BZSH-0162100142",
+  "name": "Z158报销日期与缴费账单费用期间关系提示",
+  "unchanged": true,
+  "recordedPattern": "OR(日期晚于(目标日期=提单日期, 比较的日期=缴费通知.计费起始日期) 等于 FALSE, 缴费通知.计费起始日期为空)；通过方式为通过为假；然后不通过、否则通过",
+  "sameDayTested": false,
+  "note": "仅作方法/参数写法参考，不是无条件的≥模板；若isDateAfter严格晚于，反转式可能排除同日。本轮未修改、未实测同日，不能断言平台方法包含等号或Z158同日失败。"
+ },
+ "rules": [
+  {
+   "z": "Z145",
+   "bzsh": "BZSH-2614370114",
+   "name": "报销日期与保险费用期间关系提示",
+   "finalStructure": "loopRule=true; loopTarget=费用事项; 整条循环",
+   "loopStart": {
+    "feeConditions": 34,
+    "feeOperator": "Contain",
+    "otherConditions": 0,
+    "junction": "or"
+   },
+   "unit": {
+    "feeConditions": 0,
+    "dateMethod": "isDateAfter",
+    "arguments": [
+     "保单.保险期间起始日",
+     "基本信息.提单日期"
+    ],
+    "passMode": "true",
+    "outputs": "两分支；日期动态引用；无元；提单日期统一",
+    "comparisonInput": "false",
+    "comparisonValueType": "Input"
+   },
+   "stages": [
+    "日期方法初改（普通规则）",
+    "整条循环迁移",
+    "提示文字修订"
+   ],
+   "save": {
+    "httpStatus": 200,
+    "msg": "保存成功！",
+    "finalVersionReadback": true,
+    "success": true
+   },
+   "readback": true,
+   "userFeedback": "用户测试循环版后称“其他的测试没问题了”，同时指出日期后“元/单据日期”提示问题；提示已修正保存回读，未再独立沙箱。",
+   "independentSandbox": false,
+   "note": "用户反馈只证明该用户测试和一条晚于起始日的通过输出，不证明首行/第二行、同日、缺值、多行或格式场景已测全过。"
+  },
+  {
+   "z": "Z148",
+   "bzsh": "BZSH-3779710109",
+   "name": "报销日期与租车费用期间关系提示",
+   "finalStructure": "loopRule=true; loopTarget=费用事项; 整条循环",
+   "loopStart": {
+    "feeConditions": 26,
+    "feeOperator": "Contain",
+    "otherConditions": 0,
+    "junction": "or"
+   },
+   "unit": {
+    "feeConditions": 0,
+    "dateMethod": "isDateAfter",
+    "arguments": [
+     "租车合同.租赁期间起始日",
+     "基本信息.提单日期"
+    ],
+    "passMode": "true",
+    "outputs": "两分支；日期动态引用；无元；提单日期统一",
+    "comparisonInput": "false",
+    "comparisonValueType": "Input"
+   },
+   "stages": [
+    "日期方法初改（普通规则）",
+    "整条循环迁移",
+    "提示文字修订"
+   ],
+   "save": {
+    "httpStatus": 200,
+    "msg": "保存成功！",
+    "finalVersionReadback": true,
+    "success": true
+   },
+   "readback": true,
+   "userFeedback": "用户尚未反馈测试。",
+   "independentSandbox": false
+  },
+  {
+   "z": "Z150",
+   "bzsh": "BZSH-4621390134",
+   "name": "Z150采购付款日期与定标及授权付款条件关系提示",
+   "finalStructure": "loopRule=true; loopTarget=费用事项; 整条循环",
+   "loopStart": {
+    "feeConditions": 0,
+    "feeOperator": null,
+    "otherConditions": 1,
+    "otherCondition": "招标记录.定标日期 NotNull",
+    "junction": "and"
+   },
+   "unit": {
+    "feeConditions": 0,
+    "dateMethod": "isDateAfter",
+    "arguments": [
+     "招标记录.定标日期",
+     "基本信息.提单日期"
+    ],
+    "passMode": "true",
+    "outputs": "两分支；日期动态引用；无元；保留采购程序提示",
+    "comparisonInput": "false",
+    "comparisonValueType": "Input"
+   },
+   "stages": [
+    "日期方法初改（普通规则）",
+    "整条循环迁移",
+    "提示文字修订"
+   ],
+   "save": {
+    "httpStatus": 200,
+    "msg": "保存成功！",
+    "finalVersionReadback": true,
+    "success": true
+   },
+   "readback": true,
+   "userFeedback": "用户尚未反馈测试。",
+   "independentSandbox": false,
+   "note": "原无费用科目白名单，未新增采购科目筛选；不能把“无目标科目必跳过”作为预期。缺定标日期在loopStart入口跳过是现状，不是自动缺值提示。"
+  },
+  {
+   "z": "Z153",
+   "bzsh": "BZSH-5500250128",
+   "name": "报销日期与房屋物业租赁费用期间关系提示",
+   "finalStructure": "loopRule=true; loopTarget=费用事项; 整条循环",
+   "loopStart": {
+    "feeConditions": 24,
+    "feeOperator": "Contain",
+    "otherConditions": 2,
+    "otherCondition": "房租租赁合同.本期应付金额 NotNull；房租租赁合同.租赁期间起始日 NotNull",
+    "junction": "or"
+   },
+   "unit": {
+    "feeConditions": 0,
+    "dateMethod": "isDateAfter",
+    "arguments": [
+     "房租租赁合同.租赁期间起始日",
+     "基本信息.提单日期"
+    ],
+    "passMode": "true",
+    "otherCondition": "房租租赁合同.租赁期间起始日 NotNull",
+    "outputs": "两分支；日期动态引用；无元；原租期/预付补报边界提示保留",
+    "comparisonInput": "false",
+    "comparisonValueType": "Input"
+   },
+   "stages": [
+    "日期方法初改（普通规则）",
+    "整条循环迁移",
+    "提示文字修订"
+   ],
+   "save": {
+    "httpStatus": 200,
+    "msg": "保存成功！",
+    "finalVersionReadback": true,
+    "success": true
+   },
+   "readback": true,
+   "userFeedback": "用户尚未反馈测试。",
+   "independentSandbox": false,
+   "note": "原OR混合组原样保留（24 Contain+2 NotNull），未改AND、未删条件；附件NotNull成立时非目标科目仍可能进入unit，不能承诺“无目标科目必跳过”。"
+  }
+ ],
+ "limitations": [
+  "四条均无独立沙箱结果；Z148/Z150/Z153用户尚未反馈测试，Z145提示修正后也未再独立沙箱。",
+  "同日、首行非目标/第二行目标、纯无匹配、空明细、多目标重复输出、缺值、日期格式/时分秒、多附件配对待执行。",
+  "日期关系提示不证明费用所属期、租期结束日、期次、预付/补报、采购程序合规或多合同配对已控制。",
+  "用户反馈中的20261118与2026年04月26日只是一次显示示例，不证明所有混合格式/时分秒支持。",
+  "保存回读不是沙箱实测；四条均不能写成业务已闭环。",
+  "Z148初次提示修正的二次保存请求payload曾被误覆盖；最终以重开回读和后续循环版完整payload为准，不把初次保存当最终版本。"
+ ],
+ "note": "脱敏结构摘要，非完整原始报文"
+}

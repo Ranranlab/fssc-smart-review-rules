@@ -2,6 +2,8 @@
 
 日期：2026-11-11。原问题已完成配置，并在用户指出名称回显问题后修正、重新验证。
 
+> **历史操作记录：** 本文的账号、`ruleId`、CDP 端口、Playwright 路径、`ruleSave` 接口和保存报文均为 2026-11-11 当时记录，不是当前工具、接口或授权指南。当前可用工具、登录、权限和字段须重新核实；不要连接历史端口、复用旧 UUID 或直接重放旧请求。
+
 ## 1. 当前结论和任务状态
 
 - 环境：`https://fip.cscec.com/`，标准审核规则配置 → 标准规则维护 → 通用报销单。
@@ -147,4 +149,4 @@ foreignKey="CSYWMXZD" foreignKey_where="保险费"
 - `fourth-option-selected.png`：第四条下拉选中证据。
 - `解决记录.md`：完整过程；其中“后续修正”一节为最终结论。
 
-浏览器入口仍可使用交接文档中的 CDP 9333；原 Playwright 安装路径已失效。当时本机使用的 Playwright 依赖位于 `outputs/gpt-rule-fix/tooling/node_modules/playwright-core`。该目录是工具依赖，不包含浏览器登录凭证。
+当时浏览器入口为 CDP 9333，本机 Playwright 依赖位于 `outputs/gpt-rule-fix/tooling/node_modules/playwright-core`。这些仅是历史环境记录，不表示端口、路径或权限当前仍可用；执行前按本次工具、登录和授权重新确认。该目录是工具依赖，不包含浏览器登录凭证。

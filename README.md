@@ -1,13 +1,24 @@
 # FSSC 智能审核规则配置与沙箱验证
 
+## 新任务入口
+
+新 agent 不依赖聊天历史，统一按以下路径执行：
+
+**业务规格与场景推演**（[自然语言流程 §2](rules/natural-language-configuration.md#2-将用户要求整理为规则规格)）→ **按需求选择普通/循环/集合/参数/方法**（[结构选择](rules/natural-language-configuration.md#3-用当前能力决定配置路径)）→ **最新金额/日期专篇**（[金额](rules/amount-validation.md) · [日期](rules/date-validation.md) · [集合与参数](rules/collections-and-parameters.md)）→ **编辑器操作**（[04](docs/configuration-guide/04-编辑器控件操作法.md)）→ **保存回读**（[01 的新建与存量修改](docs/configuration-guide/01-配置一条规则的完整操作路径.md#新建与存量修改)）→ **测试**（[tests](tests/README.md)）→ **案例索引**（[按编号查证](docs/configuration-guide/README.md#案例索引)）。
+
+原始业务要求决定“为什么要审、什么算通过、控制到什么范围”；当前字段树、菜单、保存反馈和实测结果只证明“系统当前能怎样取值和执行”。两者不能混同：不能因为某个字段或方法容易配置，就把业务目标缩成系统现成能力；也不能把尚未验证的能力写成平台“不支持”。
+
 ## 仓库分区
 
 | 你要做什么 | 从哪里开始 |
 |---|---|
 | 让 agent 根据自然语言配置规则 | 先读 [AGENTS.md](AGENTS.md) 和[自然语言配置流程](rules/natural-language-configuration.md)，明确口径、核实能力、配置保存、回读和测试。 |
 | 配置或调整审核规则 | [规则配置指南](rules/README.md)，查配置路径、字段、条件、保存和回读。 |
+| 配置金额类校验（A 费用一致 / B 实报上限） | [金额类校验](rules/amount-validation.md) · [集合与参数](rules/collections-and-parameters.md)，不要从历史 `<=` 案例复制当前口径。 |
+| 配置日期先后、同日或多行日期校验 | [日期类校验](rules/date-validation.md) · [日期测试矩阵](tests/date-validation.md)。 |
 | 设计或执行沙箱测试 | [规则测试方法](tests/README.md)，查样单准备、边界用例、审核触发和结果判定。 |
 | 查某条规则的配置和实测 | [案例索引](docs/configuration-guide/README.md#案例索引)，按规则编号查已有配置、实测结果、截图和待验证项。 |
+| 改前备份、并发编辑或需要恢复 | [变更与恢复](rules/change-and-recovery.md)。 |
 
 所有协作者都可以更新配置指南和测试方法。一次实测有了新结果，就按规则编号补到对应案例。提交和合并流程见 [`AGENTS.md`](AGENTS.md#提交与合并)。
 
@@ -22,6 +33,8 @@
 <details>
 
 <summary>展开 2026-11-04 UAT 工作记录</summary>
+
+> 以下为 2026-11-04 UAT 工作记录原文。其中的工具命令、端口、选择器和“未确认”结论只代表当时；当前入口与能力判断见上文、[集合与参数](rules/collections-and-parameters.md)和[金额](rules/amount-validation.md)/[日期](rules/date-validation.md)专篇，不按本折叠记录直接操作。
 
 ## 2026-11-04 UAT 工作记录
 
@@ -112,4 +125,3 @@ node cdp.cjs list            # 确认连上 CDP(9333)
 - 字符串型日期比较在跨格式（`yyyy-MM-dd` vs `yyyy-MM-dd HH:mm:ss`）下的行为
 
 </details>
-

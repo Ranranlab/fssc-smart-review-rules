@@ -1,0 +1,81 @@
+{
+  "meta": {
+    "title": "2026-12-21 属于条件与保险附件循环规则证据摘要",
+    "summaryType": "摘要，不是完整原报文",
+    "date": "2026-12-21",
+    "businessSystem": "报账系统",
+    "docType": "0002-通用报销单",
+    "scope": ["BZSH-1248660129"],
+    "storage": "本文件是仓库内脱敏摘要；完整保存请求、完整 loadXml、截图和测试接口原文留在本地，未随 PR 上传。",
+    "sanitization": "仅摘录规则编号、结构、编码数量、比较符、保存状态和测试结果；未包含登录凭证、会话信息、本机绝对路径、个人信息或完整 request/parseContent。"
+  },
+  "rule": {
+    "code": "BZSH-1248660129",
+    "ruleId": "462a0933-9314-459a-866e-718489a91f92",
+    "listName": "保险费报销保单附件及影像完整性校验",
+    "listDescription": "报销费用事项属于保险费相关科目（不含社保类）时，检查普通附件中的保单及影像中的保单-影像是否均已上传并识别到保费金额、险种、保险期间起始日；任一项缺失时提示补充或核实。",
+    "finalStructure": "loop-rule",
+    "loopTarget": "通用报销单.费用事项",
+    "loopStart": {
+      "junction": "or",
+      "operator": "Contain",
+      "criterionCount": 34,
+      "uniqueValues": 34,
+      "missing": 0,
+      "extra": 0
+    },
+    "unit": {
+      "count": 1,
+      "passMode": "true",
+      "ifCount": 6,
+      "ifFields": [
+        "附件影像.保单.保费金额",
+        "附件影像.保单.险种",
+        "附件影像.保单.保险期间起始日",
+        "附件影像.保单-影像.保费金额",
+        "附件影像.保单-影像.险种",
+        "附件影像.保单-影像.保险期间起始日"
+      ],
+      "thenOutput": "检查通过：保单附件及保单影像均已上传，保费金额、险种、保险期间起始日均识别完整。",
+      "elseOutput": "保单附件或保单影像缺失，或保费金额、险种、保险期间起始日识别不完整，请补充或核实。"
+    }
+  },
+  "attempts": [
+    {
+      "structure": "普通规则，开始前条件单条属于（In）+ 34 个编码",
+      "saved": true,
+      "readback": "op=In，value.content 为逗号分隔的 34 个编码",
+      "testResult": "测试单 TBX2010202611007701 的结果中未出现目标规则"
+    },
+    {
+      "structure": "普通规则，开始前条件 34 条 Contain + OR",
+      "saved": true,
+      "readback": "befor 下 34 个 Contain，组连接符 or",
+      "testResult": "同一测试单的结果中仍没有目标规则"
+    },
+    {
+      "structure": "循环规则，loopStart 34 条 Contain + OR，unit 6 条 NotNull 和两分支输出",
+      "saved": true,
+      "readback": "loopRule=true；loopStart 34 条 Contain/or；unit 1 个；if 6 条；两个分支各 1 个 console-print",
+      "testResult": "同一测试单返回 13 条规则，出现规则【保险附件】，状态 warning，输出为本规则的否则文案"
+    }
+  ],
+  "test": {
+    "documentNumber": "TBX2010202611007701",
+    "interface": "POST /FIServiceZnsh/rest/rule/getAiReviewData_test",
+    "request": {"DJBH": "TBX2010202611007701"},
+    "finalResultSummary": {"total": 13, "pass": 8, "warning": 5, "reject": 0},
+    "target": {
+      "nameInResult": "规则【保险附件】",
+      "status": "warning",
+      "reason": "保单附件或保单影像缺失，或保费金额、险种、保险期间起始日识别不完整，请补充或核实。"
+    },
+    "lengthOnlyTested": "仅验证了否则分支；通过分支需要另一张保单附件和保单影像齐全、三字段均识别完整的测试单。"
+  },
+  "caveats": [
+    "本轮列表生效时间从 2026-12-21 调整为 2026-12-09；该调整不是本文档操作。循环结构与生效时间并非单变量对照，不能据此断言属于（In）本身无效。",
+    "执行结果中的规则名仍是旧名“保险附件”，列表名称已更新；需核对规则方案/发布版本或名称缓存。",
+    "规则方案配置页显示的清单与测试实际执行清单不一致；不能用方案页是否列出目标规则来替代测试结果。",
+    "021000600280（间接费用/保险费）在 34 项中；021000600190（间接费用/车辆使用费-维修保养费）不在保险费范围，未加入。"
+  ]
+}
